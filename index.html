@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gulsum - Portfolio</title>
+    <style>
+        /* Asosiy stillar */
+        :root {
+            --main-blue: #1e88e5;
+            --light-blue: #64b5f6;
+            --dark-blue: #0d47a1;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --text-dark: #333333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-gray);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header qismi */
+        header {
+            background: linear-gradient(135deg, var(--main-blue), var(--dark-blue));
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .header-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .header-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--white);
+            color: var(--main-blue);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: var(--light-blue);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        /* Bo'limlar */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--dark-blue);
+            font-size: 2.2rem;
+        }
+        
+        /* Men haqimda */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .profile-img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--main-blue);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        /* Ko'nikmalar */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .skill-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .skill-icon {
+            font-size: 2.5rem;
+            color: var(--main-blue);
+            margin-bottom: 15px;
+        }
+        
+        /* Loyihalar */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .project-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .project-image {
+            height: 200px;
+            background-color: var(--light-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+        }
+        
+        .project-info {
+            padding: 20px;
+        }
+        
+        /* Aloqa */
+        .contact-content {
+            display: flex;
+            gap: 40px;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-form {
+            flex: 1;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            padding: 30px 0;
+            text-align: center;
+        }
+        
+        .social-links {
+            margin: 20px 0;
+        }
+        
+        .social-link {
+            display: inline-block;
+            margin: 0 10px;
+            color: var(--white);
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+        
+        .social-link:hover {
+            color: var(--light-blue);
+        }
+        
+        /* Responsive dizayn */
+        @media (max-width: 768px) {
+            .about-content, .contact-content {
+                flex-direction: column;
+            }
+            
+            .header-content h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>Salom, men Gulsum</h1>
+                <p>Veb-dizayn va dasturlash bo'yicha mutaxassis. Yangi va qiziqarli loyihalarni yaratishni yaxshi ko'raman.</p>
+                <a href="#projects" class="btn">Loyihalarimni ko'ring</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Men haqimda -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Men haqimda</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Men veb-dizayn va dasturlash sohasida 3 yillik tajribaga egaman. Turli xil kompaniyalar va shaxsiy mijozlar uchun zamonaviy va foydali veb-saytlar yaratganman.</p>
+                    <p>Dizayn qilishda foydalanuvchi tajribasiga alohida e'tibor beraman. Har bir loyiha yangi qiyinchilik va imkoniyat bo'lib, men ularni eng yaxshi hal qilishga harakat qilaman.</p>
+                    <p>Bo'sh vaqtimda yangi texnologiyalarni o'rganish, kitob o'qish va tabiatda sayr qilishni yaxshi ko'raman.</p>
+                </div>
+                <div class="about-image">
+                    <img src="images (1).jpg" alt="Gulsum" class="profile-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ko'nikmalar -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Mening ko'nikmalarim</h2>
+            <div class="skills-container">
+                <div class="skill-card">
+                    <div class="skill-icon">💻</div>
+                    <h3>Veb Dizayn</h3>
+                    <p>Figma, Adobe XD, Photoshop va Illustrator yordamida zamonaviy va foydalanuvchi uchun qulay interfeyslar yarataman.</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🔧</div>
+                    <h3>Frontend Dasturlash</h3>
+                    <p>HTML, CSS, JavaScript va React asosida interaktiv va tez ishlovchi veb-ilovalarni ishlab chiqaman.</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">⚙️</div>
+                    <h3>Backend Dasturlash</h3>
+                    <p>Node.js, Python va MySQL yordamida ma'lumotlar bazasi va server tomonini ishlab chiqaman.</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">📱</div>
+                    <h3>Mobil Dasturlash</h3>
+                    <p>React Native va Flutter yordamida iOS va Android platformalari uchun mobil ilovalar yarataman.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loyihalar -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Mening loyihalarim</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">E-ticaret sayti</div>
+                    <div class="project-info">
+                        <h3>Online Do'kon</h3>
+                        <p>React va Node.js asosida yaratilgan to'liq funksionallikdagi onlayn do'kon.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">Blog platformasi</div>
+                    <div class="project-info">
+                        <h3>Blog Sayt</h3>
+                        <p>Python Django va PostgreSQL asosida yaratilgan shaxsiy blog platformasi.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">Mobil ilova</div>
+                    <div class="project-info">
+                        <h3>Vazifalar Boshqaruvchi</h3>
+                        <p>React Native asosida yaratilgan shaxsiy vazifalarni boshqarish ilovasi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Aloqa -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Aloqa</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <p>Men bilan bog'lanish uchun quyidagi ma'lumotlardan foydalanishingiz mumkin:</p>
+                    <p>📧 Email: gulsum@example.com</p>
+                    <p>📞 Telefon: +998 97 745 21 49</p>
+                    <p>📍 Manzil: Toshkent, O'zbekiston</p>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Ismingiz" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Email manzilingiz" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Mavzu" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" placeholder="Xabaringiz" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Xabarni yuborish</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Gulsum. Barcha huquqlar himoyalangan.</p>
+            <div class="social-links">
+                <a href="#" class="social-link">📘</a>
+                <a href="#" class="social-link">📷</a>
+                <a href="#" class="social-link">🐦</a>
+                <a href="#" class="social-link">💼</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
